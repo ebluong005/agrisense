@@ -59,7 +59,7 @@ jobs:
         env:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
         run: python3 scripts/render_deploy.py deploy --service "${{ vars.RENDER_SERVICE_ID }}" --commit "${{ github.sha }}"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: frontend/.nvmrc
       - name: Deploy frontend (Vercel preview deployment pointing at the staging API)
@@ -139,7 +139,7 @@ jobs:
           RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
         run: python3 scripts/render_deploy.py rollback --service "${{ vars.RENDER_SERVICE_ID }}" --deploy "${{ steps.api.outputs.previous_deploy_id }}"
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: frontend/.nvmrc
       - name: Deploy frontend to Vercel production
